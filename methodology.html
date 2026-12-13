@@ -327,6 +327,13 @@ ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
 <td></td>
 <td></td>
 </tr>
+<tr>
+<td>E-38</td>
+<td>T14 开头有 45 秒纯静音，没有真实雅思会朗读的考试说明；用户按“完全拟真”一听就发现开场不对</td>
+<td>构建脚本把 Part 1 首段写成 <code>silence(45)</code>，只在后面放了 Part 1 指令；transcript 也从第一句对话开始，没有 NARRATOR</td>
+<td>在 Part 1 最前面加入完整考试说明（约 36 秒）：四段录音、只播一次、读题与检查时间、机考 2 分钟检查；替换 45 秒静音，并重建 Part 1 音频与 transcript</td>
+<td>音频 0:01 起能听到 “You will hear a number of different recordings…”；transcript 首条为 0:01 NARRATOR；第一句对话为 1:51；Part 1 8:23，总长 29:47</td>
+</tr>
 </tbody>
 </table>
 <p>(function')<code>找不到就</code>+2<code>，结果从文件头开始拼接 | 用精确分隔符</code>};\nif (window.<strong>T11SCRIPT</strong>)<code>；构建后断言关键 marker 各只出现 1 次 | 检查</code><title><code>、</code>window.<strong>T14</strong> =<code>、</code>window.<strong>T14SCRIPT</strong> =` 各 1 次；文件大小接近上一版；浏览器只加载一个 T14 |</p>
@@ -498,7 +505,7 @@ ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
 </tbody>
 </table>
 <p><strong>官方结构参照：</strong> 4 个 Part、40 题、约 30 分钟；纸笔另有 10 分钟抄写答案，机考没有这 10 分钟。<br />
-<strong>T14 实际：</strong> Part 1 8:30、Part 2 6:30、Part 3 7:07、Part 4 7:47，合计 <strong>29:55</strong>；脚本 2,940 词；含开场 45 秒、每 Part 60 秒读题、每 Part 78 秒检查答案。</p>
+<strong>T14 实际：</strong> Part 1 8:23、Part 2 6:30、Part 3 7:07、Part 4 7:47，合计 <strong>29:47</strong>；脚本 2,940 词；含完整开场考试说明（约 36 秒）、每 Part 60 秒读题、每 Part 78 秒检查答案。</p>
 <p><strong>构建后必须跑：</strong></p>
 <pre><code class="language-bash">ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 audio14/part1_full.mp3
 node check-fidelity.js
