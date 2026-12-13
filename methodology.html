@@ -19,14 +19,14 @@ ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
 </style></head><body><main>
 <h1>IELTS 机考仿真页面 · 题型复刻方法论 v2.1</h1>
 <p>更新：2026-12-13<br />
-适用范围：Academic Test 1–14（Test 11/12/13 = Cambridge IELTS 10 Test 1/2/3；Test 14 = 原创完整卷，听力 29:55）<br />
+适用范围：Academic Test 1–14（Test 11/12/13 = Cambridge IELTS 10 Test 1/2/3；Test 14 = 原创完整卷，听力 29:47）<br />
 核心原则：<strong>先像雅思，再像网页；题型为内容服务，不为模板服务；每个答案都必须能在自己的原文里找到依据。</strong></p>
 <hr />
 <h2>1. 版本范围</h2>
 <ul>
 <li>Test 1–10：原创练习卷，保留原有内容与交互。</li>
 <li>Test 11/12/13：接入 Cambridge IELTS 10 Test 1/2/3，作为完整试卷；首页注明来源与个人学习用途。</li>
-<li>Test 14：完全原创，不再取用题库；按同一套四科结构新写，听力四段 8:30 / 6:30 / 7:07 / 7:47，合计 <strong>29:55</strong>，用于验证“离开真题也能独立出完整模考”。</li>
+<li>Test 14：完全原创，不再取用题库；按同一套四科结构新写，听力四段 8:23 / 6:30 / 7:07 / 7:47，合计 <strong>29:47</strong>，用于验证“离开真题也能独立出完整模考”。</li>
 <li>每套固定结构：Listening 40 题 / Reading 40 题 / Writing 2 任务 / Speaking 3 部分。</li>
 <li>旧版本不覆盖：每版新建页面，保留历史版本可回看。</li>
 </ul>
@@ -323,9 +323,12 @@ ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
 <tr>
 <td>E-37</td>
 <td>打 v23 补丁时把 transcript 结束边界找错，页面被复制成 2.4MB，出现重复 <code>&lt;title&gt;</code> 和两份 <code>__T14__</code></td>
-<td>用 `indexOf('};</td>
-<td></td>
-<td></td>
+<td>用 <code>indexOf('};
+
+(function')</code> 找不到就 <code>+2</code>，结果从文件头开始拼接</td>
+<td>用精确分隔符 <code>};
+if (window.__T11SCRIPT__)</code>；构建后断言关键 marker 各只出现 1 次</td>
+<td>检查 <code>&lt;title&gt;</code>、<code>window.__T14__ =</code>、<code>window.__T14SCRIPT__ =</code> 各 1 次；文件大小接近上一版；浏览器只加载一个 T14</td>
 </tr>
 <tr>
 <td>E-38</td>
@@ -336,7 +339,6 @@ ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
 </tr>
 </tbody>
 </table>
-<p>(function')<code>找不到就</code>+2<code>，结果从文件头开始拼接 | 用精确分隔符</code>};\nif (window.<strong>T11SCRIPT</strong>)<code>；构建后断言关键 marker 各只出现 1 次 | 检查</code><title><code>、</code>window.<strong>T14</strong> =<code>、</code>window.<strong>T14SCRIPT</strong> =` 各 1 次；文件大小接近上一版；浏览器只加载一个 T14 |</p>
 <hr />
 <h3>3.1 Transcript 专项规则（v2.0 修订）</h3>
 <ol>
@@ -435,7 +437,7 @@ ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
 </tr>
 <tr>
 <td>Test 14</td>
-<td>表单 gap + 地图/MCQ + MCQ/人物观点 + 讲座 gap；四段合计 29:55</td>
+<td>表单 gap + 地图/MCQ + MCQ/人物观点 + 讲座 gap；四段合计 29:47</td>
 <td>TFNG + 句子填空 + 段落匹配；heading + 摘要 + MCQ；YNNG + 摘要 + MCQ</td>
 <td>地图/人物一次性</td>
 </tr>
@@ -594,7 +596,7 @@ node check-fidelity.js
 <hr />
 <h2>9. v2.1 变更记录</h2>
 <ul>
-<li><strong>重做 Test 14 听力</strong>：脚本从 1,829 词扩到 2,940 词，四段从 19:39 扩到 <strong>29:55</strong>（8:30 / 6:30 / 7:07 / 7:47），恢复真实雅思约 30 分钟的听力长度。</li>
+<li><strong>重做 Test 14 听力</strong>：脚本从 1,829 词扩到 2,940 词，四段从 19:39 扩到 <strong>29:47</strong>（8:23 / 6:30 / 7:07 / 7:47），恢复真实雅思约 30 分钟的听力长度。</li>
 <li>新增 §6.1 完全拟真听力标准：总时长、每 Part、词量、停顿、文案、Transcript 六项硬指标。</li>
 <li>新增硬规则 17（听力真实长度）与 18（开工/收工调用方法论）。</li>
 <li>新增 E-35（19:39 假 full mock）、E-36（transcript 时间与实际音频不一致）、E-37（补丁边界错误导致页面复制）。</li>
