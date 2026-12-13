@@ -11,7 +11,7 @@ An interactive, computer-based IELTS Academic mock-test site.
 - Built-in timer, answer review, result page and listening transcripts
 - Test 1–10: original practice papers
 - Test 11–13: Cambridge IELTS 10 Test 1–3 (retired papers, for personal study)
-- Test 14: original full paper, listening 29:55 (8:30 / 6:30 / 7:07 / 7:47)
+- Test 14: original full paper, listening 29:47 (8:23 / 6:30 / 7:07 / 7:47)
 
 Open `index.html` or use the live site. No installation or server is needed; listening audio is hosted externally, so an internet connection is required.
 
