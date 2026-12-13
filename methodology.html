@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS 题型复刻方法论 v2.1</title>
+<style>
+:root{--ink:#17212b;--muted:#5d6b7a;--line:#e3e8ee;--bg:#f7f9fb;--accent:#14532d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:48px 28px 80px;background:#fff;min-height:100vh}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.3px}
+h2{font-size:22px;margin:38px 0 12px;padding-top:18px;border-top:1px solid var(--line);color:var(--accent)}
+h3{font-size:18px;margin:26px 0 10px}
+p{color:#273442;margin:10px 0}blockquote{margin:18px 0;padding:12px 16px;background:#f0f7f2;border-left:4px solid #2f7d4f;color:#315243}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}th{background:#f2f6f3;white-space:nowrap}
+code{background:#f3f5f7;border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#101820;color:#e8f0e9;padding:16px;border-radius:8px;overflow:auto}pre code{background:transparent;color:inherit;padding:0}
+ul,ol{padding-left:24px}li{margin:5px 0}a{color:#166534}
+@media(max-width:640px){main{padding:28px 16px 60px}h1{font-size:24px}h2{font-size:19px}table{font-size:12.5px}}
+</style></head><body><main>
+<h1>IELTS 机考仿真页面 · 题型复刻方法论 v2.1</h1>
+<p>更新：2026-12-13<br />
+适用范围：Academic Test 1–14（Test 11/12/13 = Cambridge IELTS 10 Test 1/2/3；Test 14 = 原创完整卷，听力 29:55）<br />
+核心原则：<strong>先像雅思，再像网页；题型为内容服务，不为模板服务；每个答案都必须能在自己的原文里找到依据。</strong></p>
+<hr />
+<h2>1. 版本范围</h2>
+<ul>
+<li>Test 1–10：原创练习卷，保留原有内容与交互。</li>
+<li>Test 11/12/13：接入 Cambridge IELTS 10 Test 1/2/3，作为完整试卷；首页注明来源与个人学习用途。</li>
+<li>Test 14：完全原创，不再取用题库；按同一套四科结构新写，听力四段 8:30 / 6:30 / 7:07 / 7:47，合计 <strong>29:55</strong>，用于验证“离开真题也能独立出完整模考”。</li>
+<li>每套固定结构：Listening 40 题 / Reading 40 题 / Writing 2 任务 / Speaking 3 部分。</li>
+<li>旧版本不覆盖：每版新建页面，保留历史版本可回看。</li>
+</ul>
+<hr />
+<h2>2. 十八条硬规则（违反即返工）</h2>
+<ol>
+<li><strong>拖拽必须直接拖。</strong> 鼠标按住选项即可拖到空槽，禁止“先点空槽、再拖选项”。</li>
+<li><strong>单击已填槽不得清空。</strong> 单击只选中/准备替换；清空只允许双击或 Delete/Backspace。</li>
+<li><strong>可复用选项必须能反复拖。</strong> 人名、特征等允许重复使用的选项，拖入第一个槽后仍留在选项区，可继续拖入第二、第三个槽。</li>
+<li><strong>一次性选项才允许“用后变灰”。</strong> 标题、句子结尾等只能用一次的选项，拖走后变灰；改答案必须先清空原槽。</li>
+<li><strong>浮层必须有至少两个出口。</strong> X、底部 Close、遮罩、Esc 四者至少两个可用；每个出口都要点击验证。</li>
+<li><strong>填空题必须是键入，不得做成拖拽。</strong> 笔记、表格、句子、摘要、流程图中的单词填空，一律 <code>input</code>；只有“从固定选项中匹配”的题型才用拖拽。</li>
+<li><strong>阅读不能全是拖拽。</strong> 每套阅读至少 15 个键入答案；每篇至少一种非拖拽题型；禁止整篇只有 heading/feature 拖拽。</li>
+<li><strong>版式必须留出右侧箭头安全区。</strong> 任何 input、textarea、表格、slot 都不得被右下角前后箭头压住；900 / 1024 / 1440 三档逐档检查。</li>
+<li><strong>数据必须可追溯。</strong> 真题答案逐题对照官方答案键；OCR 文本只做线索，不原样进页面；每题的可接受拼写写入 <code>accept</code>。</li>
+<li><strong>交付前必须跑回归。</strong> 不看“应该没问题”，只看真实浏览器的点击、拖拽、关闭、滚动、音频时长与控制台错误。</li>
+<li><strong>移动端必须单独验收。</strong> 390 / 360 / 320 三档逐档过；禁止把桌面双栏硬塞进手机，禁止横向裁切、按钮出屏、底部控制被箭头压住。</li>
+<li><strong>每版都要主动找新 bug。</strong> 不能只修用户指出的那一条；至少要重跑“首页、听、读、写、说、复习页、transcript”七类真实视口，并主动对照雅思官方交互。</li>
+<li><strong>每次交付必须三件套。</strong> 独立单文件 HTML + 更新后的方法论（md/html）+ 整合包 zip（含 HTML、方法论、README）；缺一不可。</li>
+<li><strong>每个答案必须有本 section 的文本依据。</strong> 阅读答案只能来自该篇 passage；听力答案只能来自该 Part 的 script。禁止把听力 Part 3 的“unsafe items”搬到阅读 Passage 1 当答案。</li>
+<li><strong>版本号与文案必须同步。</strong> 页面顶部 <code>.build</code>、<code>&lt;title&gt;</code>、首页说明、卡片时长必须一起改；构建后断言 <code>.build === 目标版本</code>。</li>
+<li><strong>Transcript 只放 audioscript。</strong> 不在句末追加答案键；题号徽标可以保留，答案统一放回 Review/Result。transcript 必须能像正常听力原文一样连续阅读。</li>
+<li><strong>听力必须按真实长度验收。</strong> 四段合计 <strong>29:30–30:30</strong>；每段 <strong>6:30–8:30</strong>；脚本 <strong>2,800–3,200 词</strong>。读题/检查停顿可以存在，但不得用静音替代内容；低于 28:00 直接判不合格。</li>
+<li><strong>开工和收工都要调用方法论。</strong> 开工前读 §2/§6.1/§8；构建后跑 <code>check-fidelity.js</code>；每次用户指出错误，先补 Error Ledger，再改产物；未过闸不得交付。</li>
+</ol>
+<hr />
+<h2>3. 错题台账（Error Ledger）</h2>
+<blockquote>
+<p>这一节是“不要再犯”的清单。每条都写明现象、根因、永久修复、回归动作。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>现象</th>
+<th>根因</th>
+<th>永久修复</th>
+<th>回归动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td>拖拽必须先点一下题里的 blank 才能拖</td>
+<td>旧逻辑把拖拽绑在 slot 的 click 激活状态；dragover 未统一 preventDefault，drop 只处理 active slot</td>
+<td>事件委托到题目容器；<code>dragstart</code> 写 <code>dataTransfer</code>，<code>dragover</code> 对 <code>.aslot</code> 统一 <code>preventDefault</code>，<code>drop</code> 直接按 <code>data-q</code> 赋值</td>
+<td>刷新页面，不点任何槽，鼠标从选项直接拖到第一个空槽，槽内文字必须等于选项</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td>点击已填的选项文字会消失</td>
+<td>单击槽位被当成“清空/取消选择”</td>
+<td>单击只调用 <code>setActive</code>，不写空值；双击与 Delete 才清空</td>
+<td>拖入答案后单击槽位，文字仍在；再拖另一个选项覆盖，文字更新</td>
+</tr>
+<tr>
+<td>E-03</td>
+<td>一个选项只能拖一次，第二个人名放不进第二个槽</td>
+<td><code>reuse</code> 标记未传到 DOM；所有 chip 都被算作 <code>used</code></td>
+<td>可复用组渲染 <code>data-reuse="1"</code>；<code>t5sync</code> 在 reuse 组不标 used；<code>t5assign</code> 在 reuse 组不删除其他槽的同名答案</td>
+<td>同一 chip 连续拖入两个空槽；两个槽都保留该词，chip 不变灰</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td>Messages 打开后关不掉</td>
+<td>只绑定了 X；底部 Close / 遮罩 / Esc 缺失或事件被面板拦截</td>
+<td>四个出口统一调用 <code>closePanels()</code>；遮罩点击与 Esc 都绑定</td>
+<td>依次用 X、底部 Close、遮罩、Esc 关闭，四次都回到无遮罩状态</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td>Reading 全是拖拽，没有手写</td>
+<td>题型配额缺失，heading/feature 被当作默认模板</td>
+<td>每套阅读至少 15 个键入；每篇至少一种非拖拽</td>
+<td>统计每套每个 part 的 <code>input</code> / <code>.aslot</code> / radio 数量；不允许整套只有 <code>.aslot</code></td>
+</tr>
+<tr>
+<td>E-06</td>
+<td>明显是填空题，却做成拖拽</td>
+<td><code>bank</code> 渲染器默认拖拽；<code>typed</code> 标记缺失</td>
+<td>笔记/表格/句子/摘要/流程图统一 <code>typed:true</code>，渲染为 input；只有固定选项匹配保留拖拽</td>
+<td>填空题必须是 input、0 个 chip；匹配题才允许 chip</td>
+</tr>
+<tr>
+<td>E-07</td>
+<td>Reading 中间出现一个孤立的 <code>94</code></td>
+<td>旧版占位/计数节点残留，被当成正文显示</td>
+<td>槽位只显示题号；容器不再输出额外计数；全量文本扫描</td>
+<td>听读 77 个可见分区，正则 <code>(?&lt;!\d)94(?!\d)</code> 命中数必须为 0</td>
+</tr>
+<tr>
+<td>E-08</td>
+<td>Speaking 排版散、左右乱</td>
+<td>旧版多列布局在窄宽度未收成单列</td>
+<td>Speaking 统一单列 <code>max-width:900px</code>；Part 3 按 group 分组；问题行整行换行</td>
+<td>900 / 1440 截图，无横向溢出，题干不被箭头压住</td>
+</tr>
+<tr>
+<td>E-09</td>
+<td>Writing 右侧 textarea 被箭头遮挡</td>
+<td>箭头绝对定位覆盖内容，writing 没有独立安全区</td>
+<td>内容区统一预留箭头栏；writing 不再重复 padding；900 以下单列</td>
+<td>1440 / 1100 / 900 / 640 计算 textarea 右边界 &lt; 箭头左边界</td>
+</tr>
+<tr>
+<td>E-10</td>
+<td>Reading 表格出现 “of 2001”“provide” 孤行</td>
+<td>固定列宽与 <code>white-space</code> 组合导致断行</td>
+<td>表格 <code>table-layout:fixed</code>；列宽固定；输入框 58px；<code>gapw</code> 不换行</td>
+<td>关键句同一行；不出现单字孤行</td>
+</tr>
+<tr>
+<td>E-11</td>
+<td><code>&lt;style&gt;</code> 嵌套导致 CSS 解析风险</td>
+<td>旧版 <code>&lt;style&gt;</code> 未闭合就嵌了新 style</td>
+<td>拆成并列 style 块；发布前检查 <code>&lt;style&gt;</code> 开闭数量</td>
+<td>HTML 解析无 nested style；页面无样式丢失</td>
+</tr>
+<tr>
+<td>E-12</td>
+<td>PDF 文本直接导入出现 OCR 错字</td>
+<td>扫描版 PDF 的文字层噪声大（如 <code>QUESTIONS 1 +10</code>、<code>Ardleiah</code>）</td>
+<td>PDF 只做线索；题干逐页对照渲染图与答案键手工清洗</td>
+<td>听力 40 + 阅读 40 逐题核对；姓名、数字、拼写重点复核</td>
+</tr>
+<tr>
+<td>E-13</td>
+<td>注入大 JSON 后 JS 语法损坏</td>
+<td>Python <code>re.sub</code> 字符串替换把 <code>\n</code> 解释成真实换行</td>
+<td>用 lambda replacement；注入后 <code>node --check</code></td>
+<td>每次构建后抽取 JS 跑 <code>node --check</code>，再跑浏览器冒烟</td>
+</tr>
+<tr>
+<td>E-14</td>
+<td>音频不是一条完整 30 分钟轨</td>
+<td>官方素材是 4 个 Section 独立文件</td>
+<td>ffmpeg 拼接：前 5s 静音 + S1 + 7s + S2 + 7s + S3 + 7s + S4 + 尾部静音；记录每段 start/end</td>
+<td><code>ffprobe</code> 时长与页面 <code>duration</code> 一致；四个 Part 起点准确</td>
+</tr>
+<tr>
+<td>E-15</td>
+<td>切换 section 时测试脚本“点不动”</td>
+<td>已有答案时原生 <code>confirm</code> 拦截；Playwright 默认取消</td>
+<td>这是既有安全设计，不是页面 bug；测试时监听 dialog 并 accept</td>
+<td>切换 section 的回归脚本必须 <code>page.on('dialog', accept)</code></td>
+</tr>
+<tr>
+<td>E-16</td>
+<td>手机首页卡片右侧被裁，Start 按钮出屏</td>
+<td><code>.cards</code> 使用 <code>minmax(420px,1fr)</code>，390px 视口下最小列宽大于可用宽度</td>
+<td><code>≤760px</code> 首页改 <code>minmax(0,1fr)</code> 单列；卡片、字号、内边距逐级缩小</td>
+<td>320 / 360 / 390 三档首页截图，卡片右边界 ≤ 视口，四个 Start 与 Start full test 全部可点</td>
+</tr>
+<tr>
+<td>E-17</td>
+<td>手机阅读被双栏压成两条窄缝，题目区只剩约 220px</td>
+<td>桌面 <code>.split</code> 固定双 pane，<code>#qPane</code> 又保留 140px 右侧箭头安全区</td>
+<td><code>≤760px</code> 阅读改整页连续滚动；取消 qPane 140px padding</td>
+<td>390px 下正文、题目均为全宽；题号、题干、选项、输入框不超出视口</td>
+</tr>
+<tr>
+<td>E-18</td>
+<td>手机 Writing 内容区被右 padding 压窄，图表/图例被裁</td>
+<td>桌面箭头安全区在手机上重复预留，且 writing 无独立收窄规则</td>
+<td>手机取消内容区右 padding；writing 全宽；箭头改为独立底栏</td>
+<td>390px 下两个图表、图例、textarea 均完整；textarea 右边界 &lt; 视口</td>
+</tr>
+<tr>
+<td>E-19</td>
+<td>手机顶部 section tabs 溢出，Speaking 被截断</td>
+<td>tabs 按桌面尺寸固定，320–390px 放不下四项</td>
+<td><code>≤760px</code> 缩小 tab 字号/内边距/序号；<code>≤380px</code> 再压一档</td>
+<td>320 / 360 / 390 三档四个 tab 全部在视口内</td>
+</tr>
+<tr>
+<td>E-20</td>
+<td>手机右下角前后箭头压住 footer 的复习勾与题目导航</td>
+<td>箭头仍用桌面绝对定位，footer 仅靠 padding 让位</td>
+<td>手机把 <code>.arrows</code> 改成 content 与 footer 之间的独立 48px 栏</td>
+<td>箭头与 <code>#reviewBtn</code>、Part/Passage 标签零重叠</td>
+</tr>
+<tr>
+<td>E-21</td>
+<td>手机 Listening 行程表右侧 Price/Includes 被裁</td>
+<td><code>.trip</code> 固定 <code>min-width:680px</code>，5 列塞不进 356px</td>
+<td>手机把 <code>.trip</code> 改为逐 Trip 卡片：隐藏表头，cell 用 <code>::before</code> 显示字段名</td>
+<td>390px 下 Trip 的 days、distance、price、includes 与输入全部可见</td>
+</tr>
+<tr>
+<td>E-22</td>
+<td>手机阅读正文每段左侧空出 30px 题号槽</td>
+<td><code>.pblock</code> 桌面用 <code>20px + 10px gap</code> 预留给段落字母；无字母段落仍占位</td>
+<td>手机用 <code>:has(.pl:not(:empty))</code> 判断：无字母段落改单列，有字母保留字母槽</td>
+<td>390px P1 正文从 16px 开始；P2 的 A/B/C 字母仍对齐</td>
+</tr>
+<tr>
+<td>E-23</td>
+<td>手机选二题看起来像单选，用户不敢选第二个</td>
+<td><code>checkbox</code> 被通用 <code>.box</code> 样式渲染成圆形；<code>multibox</code> 仅部分块带 square 规则</td>
+<td>多选块统一 <code>border-radius:3px</code>，选中显示勾；<code>data-max</code> 限制最多选两个</td>
+<td>连续点 A、B 均保持选中；第三项被拒绝；A+C 计分</td>
+</tr>
+<tr>
+<td>E-24</td>
+<td>Transcript 是原始 ASR 墙：单个 <code>NARRATOR</code>、无标点、带版权头和噪声；时间列全是 <code>—</code>；所有题号堆在开头</td>
+<td>直接拿 ASR/PDF 文本当 transcript；<code>scTurns()</code> 在缺少 <code>__SCRIPT__</code> 时用单条 <code>part.script</code> 兜底并统一写 <code>t:'—'</code></td>
+<td>改用官方 audioscript；按 speaker 段落建 <code>__SCRIPT__</code>；清洗 <code>(Qxx)</code>、<code>Example</code>、版权头、分隔线；补真实时间轴</td>
+<td>每个 Part 无 <code>—</code>；对话至少两个有名 speaker；无版权/ASR 噪声；时间单调且落在音频时长内</td>
+</tr>
+<tr>
+<td>E-25</td>
+<td>说话人修好后，Part 2/4 仍是一整块长文，题号挤在一起</td>
+<td>一个 speaker turn 包含多个自然段/很多句，渲染时只按 turn 分行</td>
+<td>按句数和词数把长 turn 切成 1–3 句的小 turn；同一 speaker 可连续多行；时间按词数插值</td>
+<td>Part 2/4 滚动阅读无明显巨块；每屏能看到多个独立 turn</td>
+</tr>
+<tr>
+<td>E-26</td>
+<td>多选题题号跑到第一句，填空题题号跑到错误句；Q10 与 Q1 挤在同一句</td>
+<td><code>isGap</code> 把“无 options 的 multi”误判为 gap；评分只用 explain+answer，没有题干关键词；短答案多处出现时取第一次</td>
+<td><code>isGap</code> 改为 <code>q.type==='gap'</code> 或“无 options 且无 group”；gap 计分加入 prompt；短答案多处时用题干/上下文选最优句</td>
+<td>Q10 必须落在 payment/month 句；Q11/Q12 落在 Alice 的 charity/volunteer 句；Q1 不再和 Q10 共用一句</td>
+</tr>
+<tr>
+<td>E-27</td>
+<td>Test 13 的 ASR 带 “cambridge english ielts 10 / published by...” 以及 “oh my god” 等非考试内容</td>
+<td>ASR 把版权声明、停顿、口头语全部转写；未按官方 audioscript 裁剪</td>
+<td>官方 transcript 为准，ASR 只做时间锚点；删除版权头、考试指令、口头语和分隔线</td>
+<td>Transcript 第一句必须是题目正文；全文不含 publisher/copyright/oh my god/now turn to section</td>
+</tr>
+<tr>
+<td>E-28</td>
+<td>用户反复提醒“每次要 HTML、方法论、整合包”，仍会漏交付</td>
+<td>交付清单只检查页面，没有把三件套设为硬门槛</td>
+<td>把三件套写入硬规则 13 和交付清单；每次发布后同时生成独立 HTML、方法论 md/html、整合包 zip</td>
+<td>交付前逐项勾选：HTML 可单开；方法论有版本号；zip 内至少含 HTML + 方法论 + README</td>
+</tr>
+<tr>
+<td>E-29</td>
+<td>v22 页面顶部仍显示 <code>v21</code>，用户一眼看到旧版本号</td>
+<td>构建只改了 <code>&lt;title&gt;</code> 与 <code>og:title</code>，静态 <code>.build</code> span 没更新；构建后没有断言可见版本号</td>
+<td>构建时把 <code>.build</code> 写入目标版本；冒烟脚本断言 <code>.build === 'v22'</code>，并截图确认</td>
+<td>打开首页读取 <code>.build</code>；搜索全文残留 <code>v21</code>；截图人工复核</td>
+</tr>
+<tr>
+<td>E-30</td>
+<td>Test 14 地图 Q18 的空格落在池塘里，Q19 落在 glasshouse 里，Q20 落在左下角；答案键本身却是 D/E/F</td>
+<td>手填百分比坐标时按“大致位置”估，没有和 SVG 形状的 bounding box 对齐；也没有逐格看图</td>
+<td>每个 zone 坐标从目标图形 bounding box 推导；在图上核对 15–20 各自落在 Old Barn / orchard / bee hives / glasshouse / children's garden / pond 内</td>
+<td>截图放大看六个空格；用脚本检查 zone 中心落在对应图形范围内；Q18 必须在 glasshouse，Q20 必须在 pond</td>
+</tr>
+<tr>
+<td>E-31</td>
+<td>阅读 Passage 1 的 Q8 “Objects that are ___ may be refused” 答案写 <code>unsafe</code>，但整篇 Passage 1 没有这个信息；它来自听力 Part 3 的 repair café 对话</td>
+<td>写题时把同一主题的听力事实借到阅读；答案键只检查“词像不像”，没有做“答案句是否在本篇”的回查</td>
+<td>每个阅读答案必须能在本 passage 找到原句；Q8 改为 “Many devices are glued together rather than screwed.”，答案 <code>glued</code>；听力 <code>unsafe</code> 只留在听力 Part 3</td>
+<td>逐题做 evidence check：题干关键词能在本篇定位；找不到就换题或改答案；禁止跨 section 借事实</td>
+</tr>
+<tr>
+<td>E-32</td>
+<td>Transcript 句末被追加答案键，Q1 显示 “Marcus Webb...Webb”，Q2 显示 “...190.07842 663190”，读起来像校对稿而不是 audioscript</td>
+<td><code>renderScript()</code> 默认把 <code>sc-ans</code> 答案键拼在证据句末尾；T14 的姓名/数字答案与原文重复，放大了问题</td>
+<td><code>.sc-ans{display:none}</code> 全局隐藏答案键；题号徽标保留；答案只在 Review/Result 出现</td>
+<td>Transcript 连续阅读无答案碎片；Q1 句末不得出现重复 <code>Webb</code>；Q2 句末不得出现重复号码；无 <code>—</code></td>
+</tr>
+<tr>
+<td>E-33</td>
+<td>首页写 “a 30-minute listening recording”，但 Test 14 四段音频合计约 19:39；用户会以为页面承诺 30 分钟连续录音</td>
+<td>文案从 Test 11–13 的整轨时长沿用；T14 是四段分 Part 录音，且每段前有 60 秒读题静音、尾部 20 秒静音</td>
+<td>文案改为 “a listening recording for every part with instructions and pauses built in”；30 分钟只作为 section timer，不再承诺音频长度</td>
+<td>对照 <code>ffprobe</code> 总时长与首页文案；若不拼接 30 分钟整轨，就不得写“30-minute recording”</td>
+</tr>
+<tr>
+<td>E-34</td>
+<td>改了 <code>t14-content.js</code> 的地图坐标和 Q8，页面却仍是旧数据；审计脚本读到的 zones 还是 76/36、79/70、24/80</td>
+<td>页面里的 <code>window.__T14__</code> 是构建时注入的压缩 JSON，和源文件是两份拷贝；只改源文件不会自动同步</td>
+<td>以页面内 <code>window.__T14__</code> 为交付真相；每次改源文件后必须重建或直接 patch 内嵌 JSON，并跑 <code>page.evaluate(() =&gt; __T14__)</code> 对比</td>
+<td>修改后同时检查源文件与页面内数据；断言 map zones、Q8 answer、question counts 与源文件一致</td>
+</tr>
+<tr>
+<td>E-35</td>
+<td>T14 四段听力只有 19:39，却标成 “Original · full mock”；用户按真实 30 分钟模考使用时会提前结束</td>
+<td>脚本只有 1,829 词，按精简版写；方法论没有音频时长闸门，构建后只看“能播放”</td>
+<td>扩写到 2,940 词；重生成 8:30 / 6:30 / 7:07 / 7:47，合计 29:55；新增 §6.1 与 <code>check-fidelity.js</code></td>
+<td><code>ffprobe</code> 总时长 29:30–30:30；每段 6:30–8:30；首页文案与 <code>__AUDIO__.len</code> 一致；低于 28:00 禁止交付</td>
+</tr>
+<tr>
+<td>E-36</td>
+<td>T14 transcript 首句写 1:58，但旧音频实际首句约 1:34；时间轴是手工 clamp，不是从最终拼接音频生成</td>
+<td>transcript 时间没有以最终音频为唯一基准</td>
+<td>重建时按 clip 累计时间生成 <code>timings_full.json</code>；首句改为 1:59，并与实际音频一致</td>
+<td>每个 Part 用音频时长与 silencedetect 核对首末时间；时间必须单调且不超出音频；不得手填“看起来差不多”的时间</td>
+</tr>
+<tr>
+<td>E-37</td>
+<td>打 v23 补丁时把 transcript 结束边界找错，页面被复制成 2.4MB，出现重复 <code>&lt;title&gt;</code> 和两份 <code>__T14__</code></td>
+<td>用 `indexOf('};</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(function')<code>找不到就</code>+2<code>，结果从文件头开始拼接 | 用精确分隔符</code>};\nif (window.<strong>T11SCRIPT</strong>)<code>；构建后断言关键 marker 各只出现 1 次 | 检查</code><title><code>、</code>window.<strong>T14</strong> =<code>、</code>window.<strong>T14SCRIPT</strong> =` 各 1 次；文件大小接近上一版；浏览器只加载一个 T14 |</p>
+<hr />
+<h3>3.1 Transcript 专项规则（v2.0 修订）</h3>
+<ol>
+<li><strong>唯一文本来源是 audioscript。</strong> ASR 只用来取时间锚点，不得把原始 ASR 直接写进页面。</li>
+<li><strong>先分 speaker，再分句。</strong> 每个 speaker turn 单独一条；没有 label 的续段并入上一位 speaker，不得凭空生成 <code>NARRATOR</code>。</li>
+<li><strong>时间标签必须真实。</strong> 整轨音频用绝对时间，分 Part 音频用 Part 内时间；必须单调递增，且落在该 Part 音频时长内；禁止用 <code>—</code> 兜底。</li>
+<li><strong>清洗考试噪声。</strong> 删除 <code>(Qxx)</code>、<code>(Example)</code>、版权头、<code>SECTION</code> 页眉、<code>---</code> 分隔线、ASR 的 <code>oh my god</code> / <code>now turn to section</code> 等。</li>
+<li><strong>长 turn 要拆。</strong> 超过约 70 词或 4 句的 turn，按 1–3 句切成多个同 speaker 小 turn；题号才能分布到正确句子。</li>
+<li><strong>题号落句要可解释。</strong> gap 题用 answer+prompt+explain 选句；multi 题不得按 gap 处理；同一句出现多个题号时必须能说明为什么。</li>
+<li><strong>答案键不进正文。</strong> 证据句可以高亮、可以带题号徽标，但答案词/号码不得追加在句末；答案统一放 Review/Result。</li>
+<li><strong>Transcript 也要回归。</strong> 检查每个 Part 的 speaker 数、首尾时间、题号分布、答案残留、控制台错误；不能只看“能打开”。</li>
+</ol>
+<hr />
+<h2>4. 题型选择决策树</h2>
+<pre><code>题目是否给出固定选项池（headings / features / sentence endings / map labels / names）？
+├─ 是 → 匹配题：拖拽（选项池 + 槽位）
+│   ├─ 选项可重复使用？ → reuse:true，chip 永不变灰
+│   └─ 选项只能用一次？ → reuse:false，用后变灰
+└─ 否 → 填空题：input 键入
+    ├─ 笔记 / 表格 / 句子 / 摘要 / 流程图 → typed
+    └─ 单选 / 多选 / TFNG / YNNG → radio / checkbox
+</code></pre>
+<p><strong>不要反过来做</strong>：先决定“这页要好看”，再硬把填空题改成拖拽。题型先由题目本身决定。</p>
+<hr />
+<h2>5. 每套卷的多样性要求</h2>
+<p>同一套内、不同套之间都要有变化，但不能以牺牲官方题型逻辑为代价。</p>
+<table>
+<thead>
+<tr>
+<th>套次</th>
+<th>Listening 骨架</th>
+<th>Reading 骨架</th>
+<th>拖拽复用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test 1–4</td>
+<td>表单 / 笔记 / 选择 / 地图</td>
+<td>判断 + 填空 + 匹配</td>
+<td>按题组</td>
+</tr>
+<tr>
+<td>Test 5</td>
+<td>表单 + 地图 + 流程图（键入）</td>
+<td>摘要 + heading + 摘要</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Test 6</td>
+<td>地图拖拽 + 人名匹配</td>
+<td>heading + 摘要 + 判断</td>
+<td>人名可复用</td>
+</tr>
+<tr>
+<td>Test 7</td>
+<td>路线特征匹配 + 人名</td>
+<td>heading + 摘要 + 句子结尾</td>
+<td>人名可复用</td>
+</tr>
+<tr>
+<td>Test 8</td>
+<td>笔记 + 人名匹配</td>
+<td>heading + 摘要 + 人名匹配</td>
+<td>人名可复用</td>
+</tr>
+<tr>
+<td>Test 9</td>
+<td>表单 + 笔记 + 任务匹配</td>
+<td>句子填空 + heading + 摘要</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Test 10</td>
+<td>流程图 + 人名匹配 + 摘要</td>
+<td>heading ×2 + 摘要 + 句子结尾</td>
+<td>人名可复用</td>
+</tr>
+<tr>
+<td>Test 11</td>
+<td>表单 + 表格 + 选二 + 笔记 + MCQ</td>
+<td>TFNG + 简答 + 表格；heading + TFNG；MCQ + 句子结尾 + YNNG</td>
+<td>heading / 结尾一次性</td>
+</tr>
+<tr>
+<td>Test 12</td>
+<td>表单 + 地图 + 匹配 + 笔记</td>
+<td>heading + 摘要 + 判断；MCQ + 匹配；摘要 + YNNG</td>
+<td>人名可复用</td>
+</tr>
+<tr>
+<td>Test 13</td>
+<td>表单 + 地图 + MCQ + 笔记</td>
+<td>heading + 判断 + 摘要；匹配 + 摘要；MCQ + YNNG</td>
+<td>按题组</td>
+</tr>
+<tr>
+<td>Test 14</td>
+<td>表单 gap + 地图/MCQ + MCQ/人物观点 + 讲座 gap；四段合计 29:55</td>
+<td>TFNG + 句子填空 + 段落匹配；heading + 摘要 + MCQ；YNNG + 摘要 + MCQ</td>
+<td>地图/人物一次性</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>每 2–3 套换一次骨架</td>
+<td>每套至少 2 种键入题型</td>
+<td>有“可复用人名”的套次必须真能反复拖</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. 原创卷生产流程（Test 14 复盘）</h2>
+<ol>
+<li><strong>先定骨架，不先写句子。</strong> 先决定四个 Part 的题型组合：Part 1 表单 gap、Part 2 地图 + MCQ、Part 3 MCQ + 人物观点匹配、Part 4 讲座 gap；再写场景。</li>
+<li><strong>每 Part 先写答案表。</strong> 10 个答案、可接受拼写、解释句先定；脚本围绕答案写，避免“写完发现答案不在文里”。</li>
+<li><strong>脚本按 speaker turn 写。</strong> 每句 1–2 个信息点；答案句必须清楚，但不能像念答案；干扰项要自然出现。</li>
+<li><strong>音频按句生成。</strong> Edge TTS en-GB 多音色逐句生成；ffmpeg 拼接、降噪、统一音量；每 Part 前加 60 秒读题静音、尾部 20 秒静音；记录逐句起始时间。</li>
+<li><strong>transcript 与音频同源。</strong> <code>timings.json</code> 的时间必须落在音频时长内；transcript 的句子顺序与音频一致；答案键不进正文。</li>
+<li><strong>阅读先写 passage，再写题。</strong> 每道 gap/TFNG/YNNG 必须能在本 passage 找到证据句；heading 必须能概括整段，不是只抓一个词。</li>
+<li><strong>写作图表自己算。</strong> Task 1 的百分比、年份、城市名逐个核对；Task 2 题目完整，避免“两个问题只答一个”。</li>
+<li><strong>Speaking 按 Part 分组。</strong> Part 1 四问、Part 2 一张 cue card、Part 3 两组各三问；题干不堆成一坨。</li>
+<li><strong>注入后先数据审计，再视觉审计。</strong> <code>page.evaluate(() =&gt; __T14__)</code> 检查题量、答案、zones；再截图看首页、地图、阅读、写作、口语、transcript。</li>
+<li><strong>最后才做三件套。</strong> HTML、方法论、zip 同时生成；zip 内 README 写清版本、测试范围、已知限制。</li>
+</ol>
+<hr />
+<h2>6.1 完全拟真听力标准（v2.1 新增）</h2>
+<blockquote>
+<p>这是 v2.1 最重要的闸门。Test 14 的 19:39 事故就是没有这道闸门造成的。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>硬指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总时长</td>
+<td>29:30–30:30（真实雅思听力约 30 分钟）</td>
+</tr>
+<tr>
+<td>每 Part</td>
+<td>6:30–8:30；Part 1 可略长，Part 2–4 不得低于 6:30</td>
+</tr>
+<tr>
+<td>脚本词量</td>
+<td>2,800–3,200 词；T14 现为 2,940 词</td>
+</tr>
+<tr>
+<td>停顿</td>
+<td>开场读题、每 Part 读题、每 Part 检查答案都可以有；必须由真实考试节奏决定，不能拿静音凑时长</td>
+</tr>
+<tr>
+<td>低于 28:00</td>
+<td>直接判不合格，不得标 “full mock”</td>
+</tr>
+<tr>
+<td>文案</td>
+<td>首页、卡片、<strong>AUDIO</strong>.len、ffprobe 四处必须一致</td>
+</tr>
+<tr>
+<td>Transcript</td>
+<td>首末句时间必须来自最终音频；不得手工 clamp 或估计</td>
+</tr>
+</tbody>
+</table>
+<p><strong>官方结构参照：</strong> 4 个 Part、40 题、约 30 分钟；纸笔另有 10 分钟抄写答案，机考没有这 10 分钟。<br />
+<strong>T14 实际：</strong> Part 1 8:30、Part 2 6:30、Part 3 7:07、Part 4 7:47，合计 <strong>29:55</strong>；脚本 2,940 词；含开场 45 秒、每 Part 60 秒读题、每 Part 78 秒检查答案。</p>
+<p><strong>构建后必须跑：</strong></p>
+<pre><code class="language-bash">ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 audio14/part1_full.mp3
+node check-fidelity.js
+</code></pre>
+<p>check-fidelity.js 至少断言：四段时长范围、总时长范围、页面 <strong>AUDIO</strong>.len、脚本词量、transcript 首末时间不超过音频。</p>
+<hr />
+<h2>7. 真题接入流程（Test 11–13，可复用）</h2>
+<ol>
+<li><strong>素材审计</strong>：确认 PDF 含四个 Section、三篇阅读、两篇写作、口语三部分、听力原文、答案键、写作范文。</li>
+<li><strong>音频审计</strong>：<code>ffprobe</code> 四个 Section 时长；拼接为整轨；记录每段 start/end；页面 <code>duration</code> 必须与文件一致。</li>
+<li><strong>文本清洗</strong>：PDF 文字层只做底稿；逐页对照渲染图，清洗人名、数字、题号、拼写。</li>
+<li><strong>答案键核对</strong>：听力 1–40、阅读 1–40 逐题对照；多个可接受拼写写入 <code>accept</code>。</li>
+<li><strong>图表重绘</strong>：写作 Task 1 不直接嵌扫描图；用 CSS/SVG 重绘，百分比与图例逐个核对。</li>
+<li><strong>页面接入</strong>：新增 <code>window.__T11__</code> / <code>__T11FULL__</code>，插入 <code>DATA</code> 与 <code>__FULL__</code>；旧测试不动。</li>
+<li><strong>来源标注</strong>：首页/卡片写明 <code>Cambridge IELTS 10 · Test 1</code>，注明 personal study。</li>
+<li><strong>回归</strong>：40/40/2/3、音频时长、四 Section 起点、拖拽、Messages、版式、答案键全部通过后才发布。</li>
+</ol>
+<hr />
+<h2>8. 交付前检查清单</h2>
+<h3>内容</h3>
+<ul>
+<li>[ ] 首页卡片数量正确，最新一套在最前。</li>
+<li>[ ] 每套 Listening 40 / Reading 40 / Writing 2 / Speaking 3。</li>
+<li>[ ] 听力四个 Part 各 10 题；阅读三篇 13/13/14。</li>
+<li>[ ] 答案键逐题对照；<code>accept</code> 覆盖常见拼写。</li>
+<li>[ ] 每个阅读答案都能在本篇找到证据句；每个听力答案都能在本 Part script 找到证据句。</li>
+<li>[ ] 写作 Task 1 图表数据与题目一致；Task 2 题目完整。</li>
+<li>[ ] Speaking Part 3 有分组，不是一坨问题。</li>
+</ul>
+<h3>交互</h3>
+<ul>
+<li>[ ] 不点空槽，直接拖选项 → 成功。</li>
+<li>[ ] 同一可复用选项连续拖两个槽 → 两个槽都保留。</li>
+<li>[ ] 单击已填槽 → 文字不消失。</li>
+<li>[ ] 双击 / Delete 清空 → 正常。</li>
+<li>[ ] Messages 的 X、底部 Close、遮罩、Esc → 四个都能关。</li>
+<li>[ ] 填空题是 input，不是拖拽。</li>
+<li>[ ] 选项用完后不能再次拖入一次性槽。</li>
+</ul>
+<h3>版式</h3>
+<ul>
+<li>[ ] 1440 / 1100 / 900 / 640 无横向溢出。</li>
+<li>[ ] textarea / input / 表格 / slot 不被右下角箭头遮挡。</li>
+<li>[ ] 阅读表格无单字孤行；列宽固定。</li>
+<li>[ ] Writing 在 ≤1100 单列；图表与 textarea 不重叠。</li>
+<li>[ ] Speaking 单列；Part 3 分组清楚。</li>
+<li>[ ] 地图题每个编号落在正确图形内；Q18 在 glasshouse、Q19 在 children's garden、Q20 在 pond。</li>
+</ul>
+<h3>移动端（逐档截图）</h3>
+<ul>
+<li>[ ] 320 / 360 / 390 三档首页：卡片不裁、Start 不出屏。</li>
+<li>[ ] 顶部四个 section tab 全部可见可点，无横向滚动。</li>
+<li>[ ] 阅读正文与题目全宽连续；无 45/55 双栏、无 140px 右侧空带。</li>
+<li>[ ] Listening 表格改为卡片后，输入与 Includes 全部可见。</li>
+<li>[ ] 写作图表、图例、textarea 完整；不被箭头压住。</li>
+<li>[ ] 前后箭头在独立底栏，footer 的复习勾、Part/Passage 导航都可点。</li>
+<li>[ ] 手机点选选项 → 点槽位可作答；选二题能连续选两个。</li>
+<li>[ ] 手机 Messages 的 X / 底部 Close / 遮罩 / Esc 至少两个出口验证。</li>
+<li>[ ] 手机 Review 页 40 个题号可见，Finish section / Resume test 可点。</li>
+</ul>
+<h3>Transcript</h3>
+<ul>
+<li>[ ] 每个 Part 的时间标签都是 <code>m:ss</code>，没有 <code>—</code>。</li>
+<li>[ ] 对话 Part 至少两个有名 speaker；没有 <code>NARRATOR</code> 墙。</li>
+<li>[ ] 全文无 <code>(Qxx)</code>、<code>(Example)</code>、版权头、<code>SECTION</code> 页眉、<code>---</code> 分隔线、ASR 口头语。</li>
+<li>[ ] 时间单调递增，且不超出该 Part 音频时长。</li>
+<li>[ ] 长 turn 已拆分；题号不再全部堆在 transcript 开头。</li>
+<li>[ ] 句末没有答案键，不出现重复姓名/号码；答案只在 Review/Result。</li>
+<li>[ ] T11/12/13/14 的 <code>__SCRIPT__</code> 条目齐全。</li>
+</ul>
+<h3>工程</h3>
+<ul>
+<li>[ ] 单文件 HTML，无本地资源引用。</li>
+<li>[ ] <code>node --check</code> 通过。</li>
+<li>[ ] 浏览器 pageerror / console error = 0。</li>
+<li>[ ] 音频 <code>duration</code> 与文件一致，能播放/暂停。</li>
+<li>[ ] 页面顶部 <code>.build</code>、<code>&lt;title&gt;</code>、首页文案版本一致。</li>
+<li>[ ] 发布后不再访问 online_url 自检；用 <code>present_files</code> 交付。</li>
+</ul>
+<h3>交付三件套</h3>
+<ul>
+<li>[ ] 独立 HTML 文件已生成，可本地双击打开。</li>
+<li>[ ] 方法论 md + html 已更新到当前版本，含本次错题台账。</li>
+<li>[ ] 整合包 zip 已生成，至少含 HTML、方法论、README。</li>
+</ul>
+<hr />
+<h2>9. v2.1 变更记录</h2>
+<ul>
+<li><strong>重做 Test 14 听力</strong>：脚本从 1,829 词扩到 2,940 词，四段从 19:39 扩到 <strong>29:55</strong>（8:30 / 6:30 / 7:07 / 7:47），恢复真实雅思约 30 分钟的听力长度。</li>
+<li>新增 §6.1 完全拟真听力标准：总时长、每 Part、词量、停顿、文案、Transcript 六项硬指标。</li>
+<li>新增硬规则 17（听力真实长度）与 18（开工/收工调用方法论）。</li>
+<li>新增 E-35（19:39 假 full mock）、E-36（transcript 时间与实际音频不一致）、E-37（补丁边界错误导致页面复制）。</li>
+<li>重建 T14 transcript 时间轴，首句从 1:58 纠正为 1:59，按最终音频累计时间生成。</li>
+<li>版本升级为 <strong>v23</strong>；Test 14 音频改为四段 full 版，页面 <strong>AUDIO</strong>.len 与 ffprobe 对齐。</li>
+</ul>
+<hr />
+<h2>9. v2.0 变更记录</h2>
+<ul>
+<li>新增 Test 14：完全原创的 Academic 完整卷（40 听力 / 40 阅读 / 2 写作 / 3 口语），不再取用剑桥题库。</li>
+<li>新增 Test 14 四段 TTS 听力、逐句时间轴与 transcript；修正 transcript 句末答案键残留。</li>
+<li>修正 v22 顶部版本徽标仍显示 v21；修正首页 “30-minute recording” 与 T14 实际时长不符。</li>
+<li>修正 Test 14 地图 Q18/Q19/Q20 的坐标错位：Q18 回到 glasshouse，Q19 回到 children's garden，Q20 回到 pond。</li>
+<li>修正 Test 14 Reading Passage 1 Q8：删除从听力 Part 3 借来的 <code>unsafe</code>，改为 passage 内可定位的 <code>glued</code>。</li>
+<li>新增 E-29～E-34 错题台账：版本徽标、地图坐标、跨 section 借事实、transcript 答案键、时长文案、源文件与内嵌 JSON 漂移。</li>
+<li>硬规则由 13 条升级为 16 条，新增“答案必须有本 section 证据”“版本与文案同步”“transcript 只放 audioscript”。</li>
+<li>保留 Test 1–13 全部数据与历史版本，不覆盖旧页面。</li>
+</ul>
+<hr />
+<h2>10. v1.9 变更记录</h2>
+<ul>
+<li>新增 Test 12/13（Cambridge IELTS 10 Test 2/3）的官方 audioscript transcript，替代原始 ASR 墙。</li>
+<li>修复 transcript 的 speaker turn、时间标签、版权头/ASR 噪声、分隔线与题号堆叠问题。</li>
+<li>新增长 turn 拆分与题号落句修正；<code>isGap</code> 只认真实填空题。</li>
+<li>新增 E-24～E-28 错题台账；硬规则升级为 13 条。</li>
+<li>明确每次交付必须包含独立 HTML、方法论、整合包三件套。</li>
+</ul>
+<hr />
+<h2>11. 历史版本（v1.8 及更早）</h2>
+<ul>
+<li>v1.8：移动端专项（首页单列、阅读连续滚动、Writing 全宽、Listening 行程卡片、独立箭头底栏），E-16～E-23。</li>
+<li>v1.7：Test 11 接入；Test 5 流程图误用拖拽改键入；Writing/Listening 箭头安全区；阅读表格孤行修复。</li>
+<li>v1.6 及更早：拖拽、单击清空、可复用选项、Messages 出口、阅读题型配额、浮动层与表格排版等基础修复。</li>
+</ul>
+</main></body></html>
